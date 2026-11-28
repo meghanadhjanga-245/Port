@@ -89,25 +89,63 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Contact form -> compose a real email to the owner (no third-party service)
+  // Contact form -> Web3Forms (key belongs to the site owner), with mailto fallback
   var contactForm = document.getElementById('contact-form');
   if (contactForm) {
+    var OWNER_EMAIL = 'meghanadhjanga02@gmail.com';
+    var statusEl = document.getElementById('contact-status');
+    var submitBtn = document.getElementById('contact-submit');
+    var setStatus = function (msg, isError) {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.classList.remove('hidden');
+      statusEl.style.color = isError ? '#ef4444' : '';
+    };
+    var field = function (n) {
+      var el = contactForm.querySelector('[name="' + n + '"]');
+      return el ? el.value.trim() : '';
+    };
+
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var owner = 'meghanadhjanga02@gmail.com';
-      var get = function (n) { var el = contactForm.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
-      var name = get('name'), from = get('email'), subject = get('subject'), body = get('message');
+      var name = field('name'), from = field('email'), subject = field('subject'), body = field('message');
       if (!name || !from || !subject || !body) {
-        showToast('Please fill in every field');
+        setStatus('Please fill in every field.', true);
         return;
       }
-      var subjectLine = subject + ' — from ' + name + ' (' + from + ')';
-      var bodyText = 'Name: ' + name + '\nEmail: ' + from + '\n\n' + body;
-      var mailto = 'mailto:' + owner
-        + '?subject=' + encodeURIComponent(subjectLine)
-        + '&body=' + encodeURIComponent(bodyText);
-      window.location.href = mailto;
-      showToast('Opening your email app — press Send there');
+      var reply = contactForm.querySelector('[name="replyto"]');
+      if (reply) reply.value = from;
+      var subjectEl = contactForm.querySelector('[name="subject"]');
+      if (subjectEl) subjectEl.value = subject + ' — from ' + name;
+
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+      setStatus('Sending your message…');
+
+      fetch(contactForm.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(contactForm)
+      })
+        .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }); })
+        .then(function (data) {
+          if (data && data.success) {
+            contactForm.reset();
+            setStatus('Thanks — your message was sent. I\'ll reply to ' + from + ' soon.');
+            showToast('Message sent');
+          } else {
+            throw new Error((data && data.message) || 'Send failed');
+          }
+        })
+        .catch(function () {
+          var mailto = 'mailto:' + OWNER_EMAIL
+            + '?subject=' + encodeURIComponent(subject + ' — from ' + name + ' (' + from + ')')
+            + '&body=' + encodeURIComponent('Name: ' + name + '\nEmail: ' + from + '\n\n' + body);
+          setStatus('Could not send from the page. Opening your email app instead…', true);
+          window.location.href = mailto;
+        })
+        .then(function () {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Send Direct Message'; }
+        });
     });
   }
 
