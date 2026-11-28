@@ -140,7 +140,7 @@
 
   <!-- Fixed header -->
   <header class="fixed top-0 left-0 right-0 z-50">
-    <div class="relative mx-auto w-full max-w-[760px] border-x border-dashed border-[var(--line)] flex items-center justify-between px-6 py-4 sm:px-8 backdrop-blur-md bg-[var(--bg)]/85">
+    <div class="relative mx-auto w-full max-w-[760px] lg:max-w-[1120px] border-x border-dashed border-[var(--line)] flex items-center justify-between px-6 py-4 sm:px-8 lg:px-10 backdrop-blur-md bg-[var(--bg)]/85">
       <a href="/" class="font-serif text-xl tracking-wide text-[var(--fg)] hover:opacity-80 transition-opacity">Meghanadh</a>
       <nav class="hidden sm:flex items-center gap-5 text-[13px] text-[var(--muted)]">
         <a class="group relative transition-colors hover:text-[var(--fg)]" href="#projects">Projects<span class="absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-300 group-hover:origin-left group-hover:scale-x-100"></span></a>
@@ -164,6 +164,7 @@
     </div>
     <!-- Mobile menu -->
     <div id="mobile-menu" class="hidden sm:hidden relative mx-auto w-full max-w-[760px] border-x border-dashed border-[var(--line)] bg-[var(--bg)] px-6 py-4">
+      <!-- mobile menu kept full width on small screens -->
       <nav class="flex flex-col gap-3 text-[14px] text-[var(--muted)]">
         <a class="hover:text-[var(--fg)]" href="#projects">Projects</a>
         <a class="hover:text-[var(--fg)]" href="#experience">Experience</a>
@@ -175,7 +176,7 @@
   <div class="h-[64px]"></div>
 
   <!-- On-page nav (desktop) -->
-  <aside class="group fixed top-[24vh] left-[calc(50%+400px)] z-30 hidden xl:block w-10 hover:w-[170px] transition-[width] duration-300 ease-out">
+  <aside class="group fixed top-[24vh] left-[calc(50%+580px)] z-30 hidden 2xl:block w-10 hover:w-[170px] transition-[width] duration-300 ease-out">
     <div class="mb-2 h-6 overflow-hidden px-2 whitespace-nowrap">
       <span class="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--soft)] opacity-0 transition-opacity duration-200 group-hover:opacity-100">On this page</span>
     </div>
@@ -199,7 +200,7 @@
     </nav>
   </aside>
 
-  <main class="relative mx-auto w-full max-w-[760px] border-x border-dashed border-[var(--line)] min-h-screen">
+  <main class="relative mx-auto w-full max-w-[760px] lg:max-w-[1120px] border-x border-dashed border-[var(--line)] min-h-screen">
 
     <!-- Hero -->
     <section class="px-6 sm:px-8 pt-10 pb-8 border-b border-dashed border-[var(--line)]">
@@ -221,12 +222,12 @@
           <a href="https://www.linkedin.com/in/meghanadh-janga-125ab021a" target="_blank" rel="noopener noreferrer" class="text-[12px] mono text-[var(--muted)] hover:text-[var(--fg)]">LinkedIn ↗</a>
         </div>
       </div>
-      <div class="flex items-start gap-6">
+      <div class="flex flex-col sm:flex-row items-start gap-5 sm:gap-6">
         <div class="relative shrink-0">
           <img src="images/profile.jpg" alt="Janga Meghanadh" class="size-24 sm:size-28 rounded-full object-cover border border-dashed border-[var(--line)]" />
         </div>
         <div class="flex-1 min-w-0">
-          <h1 class="font-serif text-4xl sm:text-5xl leading-none tracking-tight text-[var(--fg)]">Janga Meghanadh</h1>
+          <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl leading-none tracking-tight text-[var(--fg)]">Janga Meghanadh</h1>
           <p class="mt-2 text-[15px] text-[var(--muted)]">Full Stack & Systems Engineer</p>
           <div class="mt-3 flex flex-wrap items-center gap-3 text-[12px] text-[var(--soft)] mono">
             <span class="flex items-center gap-1.5">
@@ -247,7 +248,7 @@
     </section>
 
     <!-- About -->
-    <section id="about" class="px-6 sm:px-8 py-8 border-b border-dashed border-[var(--line)]">
+    <section id="about" class="px-6 sm:px-8 lg:px-10 py-8 lg:py-10 border-b border-dashed border-[var(--line)]">
       <div class="flex items-center justify-between mb-4">
         <h2 class="font-serif text-2xl text-[var(--fg)]">About</h2>
         <button id="hover-sound" class="text-[11px] mono text-[var(--soft)] hover:text-[var(--fg)] transition-colors" aria-pressed="false">Enable hover sounds</button>
@@ -279,7 +280,7 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="px-6 sm:px-8 py-8 border-b border-dashed border-[var(--line)]">
+    <section id="contact" class="px-6 sm:px-8 lg:px-10 py-8 lg:py-10 border-b border-dashed border-[var(--line)]">
       <h2 class="font-serif text-2xl text-[var(--fg)] mb-4">Contact</h2>
       <div class="flex flex-wrap items-center gap-2">
         <a href="https://github.com/meghanadhjanga-245" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2 border border-dashed border-[var(--line)] rounded-md text-[13px] text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] transition-colors">
@@ -311,7 +312,7 @@
     </section>
 
     <!-- Projects -->
-    <section id="projects" class="px-6 sm:px-8 py-8 border-b border-dashed border-[var(--line)]">
+    <section id="projects" class="px-6 sm:px-8 lg:px-10 py-8 lg:py-10 border-b border-dashed border-[var(--line)]">
       <div class="flex items-center justify-between mb-4">
         <h2 class="font-serif text-2xl text-[var(--fg)]">Projects</h2>
       </div>
@@ -322,7 +323,7 @@
         <button data-filter="web" class="filter-btn px-3 py-1.5 text-[12px] mono border border-dashed border-[var(--line)] rounded-md text-[var(--muted)] hover:text-[var(--fg)] transition-colors">Full Stack & Cloud</button>
       </div>
 
-      <div class="space-y-4" id="projects-list">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="projects-list">
 
         <!-- Project 1 -->
         <article class="project-card border border-dashed border-[var(--line)] rounded-lg overflow-hidden card-hover" data-category="systems">
@@ -459,7 +460,7 @@
     </section>
 
     <!-- Experience -->
-    <section id="experience" class="px-6 sm:px-8 py-8 border-b border-dashed border-[var(--line)]">
+    <section id="experience" class="px-6 sm:px-8 lg:px-10 py-8 lg:py-10 border-b border-dashed border-[var(--line)]">
       <h2 class="font-serif text-2xl text-[var(--fg)] mb-4">Experience</h2>
       <div class="space-y-6">
         <div>
@@ -544,7 +545,7 @@
     </section>
 
     <!-- Tech Stack -->
-    <section id="skills" class="px-6 sm:px-8 py-8 border-b border-dashed border-[var(--line)]">
+    <section id="skills" class="px-6 sm:px-8 lg:px-10 py-8 lg:py-10 border-b border-dashed border-[var(--line)]">
       <h2 class="font-serif text-2xl text-[var(--fg)] mb-4">Tech Stack</h2>
       <div class="flex flex-wrap gap-2 mb-6" id="skill-filters">
         <button data-skill="all" class="skill-filter active px-3 py-1.5 text-[12px] mono border border-dashed border-[var(--line)] rounded-md text-[var(--muted)] hover:text-[var(--fg)] transition-colors">All</button>
@@ -579,10 +580,10 @@
     </section>
 
     <!-- All Projects -->
-    <section class="px-6 sm:px-8 py-8 border-b border-dashed border-[var(--line)]">
+    <section class="px-6 sm:px-8 lg:px-10 py-8 lg:py-10 border-b border-dashed border-[var(--line)]">
       <h2 class="font-serif text-2xl text-[var(--fg)] mb-2">All Projects</h2>
       <p class="text-[13px] text-[var(--muted)] mb-6">Everything on my GitHub — ML, full-stack, data, and learning projects.</p>
-      <div class="grid sm:grid-cols-2 gap-3">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
 
         <a href="https://github.com/meghanadhjanga-245/MaliciousQueryProject" target="_blank" rel="noopener noreferrer" class="border border-dashed border-[var(--line)] rounded-lg p-4 card-hover block">
           <div class="flex items-baseline justify-between gap-2">
@@ -660,7 +661,7 @@
     </section>
 
     <!-- GitHub Activity -->
-    <section class="px-6 sm:px-8 py-8 border-b border-dashed border-[var(--line)]">
+    <section class="px-6 sm:px-8 lg:px-10 py-8 lg:py-10 border-b border-dashed border-[var(--line)]">
       <h2 class="font-serif text-2xl text-[var(--fg)] mb-4">GitHub Activity</h2>
       <div class="border border-dashed border-[var(--line)] rounded-lg p-4 overflow-x-auto">
         <img src="https://ghchart.rshah.org/10b981/meghanadhjanga-245" alt="GitHub contribution chart" class="w-full min-w-[600px]" loading="lazy" />
@@ -669,7 +670,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="px-6 sm:px-8 py-12 text-center">
+    <footer class="px-6 sm:px-8 lg:px-10 py-12 text-center">
       <h2 class="font-serif text-3xl text-[var(--fg)]">Scrolled Too Far</h2>
       <p class="mt-3 text-[14px] text-[var(--muted)] max-w-[480px] mx-auto">If you've read this far, you might be interested in collaborating or building something great.</p>
       <div class="mt-6 flex items-center justify-center gap-3">
