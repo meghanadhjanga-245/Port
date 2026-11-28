@@ -89,6 +89,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Contact form -> compose a real email to the owner (no third-party service)
+  var contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var owner = 'meghanadhjanga02@gmail.com';
+      var get = function (n) { var el = contactForm.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
+      var name = get('name'), from = get('email'), subject = get('subject'), body = get('message');
+      if (!name || !from || !subject || !body) {
+        showToast('Please fill in every field');
+        return;
+      }
+      var subjectLine = subject + ' — from ' + name + ' (' + from + ')';
+      var bodyText = 'Name: ' + name + '\nEmail: ' + from + '\n\n' + body;
+      var mailto = 'mailto:' + owner
+        + '?subject=' + encodeURIComponent(subjectLine)
+        + '&body=' + encodeURIComponent(bodyText);
+      window.location.href = mailto;
+      showToast('Opening your email app — press Send there');
+    });
+  }
+
   // Year
   var y = document.getElementById('current-year');
   if (y) y.textContent = new Date().getFullYear();
