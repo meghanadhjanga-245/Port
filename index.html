@@ -112,6 +112,13 @@
     .theme-icon-sun, .theme-icon-moon { display: none; }
     .dark .theme-icon-sun { display: block; }
     html:not(.dark) .theme-icon-moon { display: block; }
+    .touch-only { display: none; }
+    @media (hover: none), (pointer: coarse) {
+      .touch-only { display: grid; }
+      .mouse-hint { display: none; }
+    }
+    #fb-controls button { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+    #fb-controls button.is-active { background: var(--line); }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
     }
@@ -206,10 +213,10 @@
     <section class="px-6 sm:px-8 pt-10 pb-8 border-b border-dashed border-[var(--line)]">
       <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
-          <button id="play-volleyball-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 border border-dashed border-[var(--line)] rounded-md text-[13px] text-[var(--fg)] hover:bg-[var(--hover)] transition-colors">
+          <button id="play-football-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 border border-dashed border-[var(--line)] rounded-md text-[13px] text-[var(--fg)] hover:bg-[var(--hover)] transition-colors">
             <span class="mono text-[11px]">PLAY ME</span>
             <span class="text-[var(--soft)]">·</span>
-            <span class="text-[12px] text-[var(--muted)]">Volleyball</span>
+            <span class="text-[12px] text-[var(--muted)]">Football</span>
           </button>
           <a href="mailto:meghanadhjanga02@gmail.com?subject=Let%27s%20collaborate" onclick="openEmail()" class="inline-flex items-center gap-2 px-4 py-2 border border-dashed border-[var(--line)] rounded-md text-[13px] text-[var(--fg)] bg-[var(--hover)] hover:bg-[var(--line)] transition-colors">
             <span class="mono text-[11px]">EMAIL ME</span>
@@ -685,19 +692,28 @@
 
   </main>
 
-  <!-- Volleyball Game Modal -->
-  <div id="volleyball-modal" class="hidden fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[var(--bg)] border border-dashed border-[var(--line)] rounded-lg w-full max-w-[720px] p-4">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="font-serif text-xl text-[var(--fg)]">Volleyball vs CPU</h3>
-        <button id="volleyball-close" type="button" class="text-[var(--muted)] hover:text-[var(--fg)] text-xl leading-none">×</button>
+  <!-- Football Game Modal -->
+  <div id="football-modal" class="hidden fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-center justify-center overflow-y-auto p-3 sm:p-4">
+    <div class="bg-[var(--bg)] border border-dashed border-[var(--line)] rounded-lg w-full max-w-[760px] p-3 sm:p-4 my-auto">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-serif text-xl text-[var(--fg)]">Football vs CPU</h3>
+        <div class="flex items-center gap-2">
+          <button id="football-restart" type="button" class="text-[11px] mono px-2 py-1 border border-dashed border-[var(--line)] rounded text-[var(--muted)] hover:text-[var(--fg)] transition-colors">Restart</button>
+          <button id="football-close" type="button" aria-label="Close game" class="text-[var(--muted)] hover:text-[var(--fg)] text-2xl leading-none px-1">×</button>
+        </div>
       </div>
-      <p class="text-[12px] mono text-[var(--soft)] mb-3">Controls: A/D or ←/→ move · W/↑ jump · Space serve · P pause. First to 7 wins.</p>
-      <canvas id="volleyball-canvas" width="720" height="380" class="w-full h-auto border border-dashed border-[var(--line)] rounded-md bg-[var(--hover)]"></canvas>
-      <div class="mt-3 flex items-center justify-between text-[13px] mono">
-        <span class="text-[var(--fg)]">You: <span id="vb-score-you">0</span></span>
-        <span class="text-[var(--muted)]" id="vb-status">Press Space to serve</span>
-        <span class="text-[var(--fg)]">CPU: <span id="vb-score-cpu">0</span></span>
+      <p class="text-[11px] sm:text-[12px] mono text-[var(--soft)] mb-2 mouse-hint">A / D or ← / → move · W / ↑ / Space jump &amp; kick · P pause · first to 5</p>
+      <p class="text-[11px] mono text-[var(--soft)] mb-2 touch-only">Tap ▲ to jump · hold ◀ ▶ to move · first to 5</p>
+      <canvas id="football-canvas" width="720" height="380" class="w-full h-auto block border border-dashed border-[var(--line)] rounded-md bg-[var(--hover)]" style="touch-action: none;"></canvas>
+      <div class="mt-2 flex items-center justify-between text-[12px] mono">
+        <span class="text-[var(--fg)]">You <span id="fb-score-you">0</span></span>
+        <span class="text-[var(--muted)]" id="fb-status">Tap to kick off</span>
+        <span class="text-[var(--fg)]"><span id="fb-score-cpu">0</span> CPU</span>
+      </div>
+      <div class="touch-only mt-3 grid grid-cols-3 gap-2" id="fb-controls">
+        <button data-ctl="left" type="button" aria-label="Move left" class="h-14 grid place-items-center border border-dashed border-[var(--line)] rounded-lg text-[var(--fg)] text-xl bg-[var(--hover)]">◀</button>
+        <button data-ctl="jump" type="button" aria-label="Jump" class="h-14 grid place-items-center border border-dashed border-[var(--line)] rounded-lg text-[var(--fg)] text-[13px] mono bg-[var(--hover)]">▲ JUMP</button>
+        <button data-ctl="right" type="button" aria-label="Move right" class="h-14 grid place-items-center border border-dashed border-[var(--line)] rounded-lg text-[var(--fg)] text-xl bg-[var(--hover)]">▶</button>
       </div>
     </div>
   </div>
@@ -708,6 +724,6 @@
     <symbol id="icon-linkedin" viewBox="0 0 24 24"><path fill="#0077b5" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></symbol>
   </svg>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=2" defer></script>
 </body>
 </html>
