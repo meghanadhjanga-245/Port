@@ -763,7 +763,7 @@ function initActiveNav() {
 function initTypewriter() {
   var el = document.getElementById('hero-role');
   if (!el) return;
-  var phrases = ['Full Stack & Systems Engineer', '3D Spatial Computing', 'Low-Latency Systems', 'Java · Python · TypeScript'];
+  var phrases = ['Full Stack & Systems Engineer', '3D Spatial Computing', 'Low-Latency Systems', 'Three.js · React · TypeScript'];
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) return;
   var pi = 0, ci = 0, deleting = false;
