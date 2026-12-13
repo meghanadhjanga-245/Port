@@ -122,6 +122,35 @@
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
     }
+    /* Skip link */
+    .skip-link { position:fixed; top:-48px; left:12px; z-index:100; padding:8px 14px; background:var(--fg); color:var(--bg); border-radius:6px; font-size:13px; font-family:'JetBrains Mono',monospace; transition:top .2s ease; }
+    .skip-link:focus { top:12px; }
+    /* Scroll progress */
+    #scroll-progress { position:fixed; top:0; left:0; height:2px; width:0%; background:var(--fg); z-index:60; pointer-events:none; }
+    /* Back to top */
+    #back-to-top { position:fixed; bottom:20px; right:20px; width:40px; height:40px; border:1px dashed var(--line); border-radius:50%; background:var(--bg); color:var(--fg); font-size:16px; display:none; align-items:center; justify-content:center; z-index:50; cursor:pointer; opacity:0; transition:opacity .2s ease, transform .2s ease; }
+    #back-to-top.show { display:flex; opacity:1; }
+    #back-to-top:hover { transform:translateY(-2px); }
+    /* Reveal on scroll */
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity:1; transform:none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity:1; transform:none; transition:none; } }
+    /* Typewriter caret */
+    .typewriter-caret { display:inline-block; margin-left:2px; animation:caretBlink 1s steps(1) infinite; }
+    @keyframes caretBlink { 50% { opacity:0; } }
+    @media (prefers-reduced-motion: reduce) { .typewriter-caret { animation:none; } }
+    /* 3D hero canvas */
+    #hero-3d { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+    .hero-content { position:relative; z-index:1; }
+    /* Tilt cards */
+    .tilt { transform-style:preserve-3d; will-change:transform; }
+    /* Command palette items */
+    #cmdk-list li { padding:10px 14px; font-size:13px; color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:space-between; }
+    #cmdk-list li:hover, #cmdk-list li.active { background:var(--hover); color:var(--fg); }
+    #cmdk-list li .kbd { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--soft); }
+    /* Focus rings already via :focus-visible */
+    /* Project card tilt container */
+    .project-card { transform-style:preserve-3d; }
   </style>
 
   <!-- Structured Data (JSON-LD) -->
@@ -144,6 +173,8 @@
   </script>
 </head>
 <body class="font-sans antialiased">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Fixed header -->
   <header class="fixed top-0 left-0 right-0 z-50">
@@ -207,10 +238,12 @@
     </nav>
   </aside>
 
-  <main class="relative mx-auto w-full max-w-[760px] lg:max-w-[1120px] border-x border-dashed border-[var(--line)] min-h-screen">
+  <main id="main-content" class="relative mx-auto w-full max-w-[760px] lg:max-w-[1120px] border-x border-dashed border-[var(--line)] min-h-screen">
 
     <!-- Hero -->
-    <section class="px-6 sm:px-8 pt-10 pb-8 border-b border-dashed border-[var(--line)]">
+    <section class="relative overflow-hidden px-6 sm:px-8 pt-10 pb-8 border-b border-dashed border-[var(--line)]">
+      <canvas id="hero-3d" aria-hidden="true"></canvas>
+      <div class="hero-content">
       <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
           <button id="play-football-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 border border-dashed border-[var(--line)] rounded-md text-[13px] text-[var(--fg)] hover:bg-[var(--hover)] transition-colors">
@@ -235,7 +268,7 @@
         </div>
         <div class="flex-1 min-w-0">
           <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl leading-none tracking-tight text-[var(--fg)]">Janga Meghanadh</h1>
-          <p class="mt-2 text-[15px] text-[var(--muted)]">Full Stack & Systems Engineer</p>
+          <p class="mt-2 text-[15px] text-[var(--muted)]"><span id="hero-role">Full Stack & Systems Engineer</span><span class="typewriter-caret text-[var(--fg)]" aria-hidden="true">|</span></p>
           <div class="mt-3 flex flex-wrap items-center gap-3 text-[12px] text-[var(--soft)] mono">
             <span class="flex items-center gap-1.5">
               <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -252,6 +285,7 @@
       <p class="mt-3 text-[15px] leading-relaxed text-[var(--muted)] max-w-[640px]">
         Proficient in Python, Java, TypeScript, React.js, SQL, and REST APIs, with a strong interest in software architecture, quantitative systems, and financial technology.
       </p>
+      </div>
     </section>
 
     <!-- About -->
@@ -268,19 +302,19 @@
       <!-- Stats -->
       <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="border border-dashed border-[var(--line)] rounded-md p-3">
-          <div class="font-serif text-2xl text-[var(--fg)]">8.9<span class="text-[var(--soft)] text-sm">/10</span></div>
+          <div class="font-serif text-2xl text-[var(--fg)]"><span class="counter" data-target="8.9">0</span><span class="text-[var(--soft)] text-sm">/10</span></div>
           <div class="text-[11px] mono text-[var(--soft)] mt-1">CGPA</div>
         </div>
         <div class="border border-dashed border-[var(--line)] rounded-md p-3">
-          <div class="font-serif text-2xl text-[var(--fg)]">5+</div>
+          <div class="font-serif text-2xl text-[var(--fg)]"><span class="counter" data-target="5" data-suffix="+">0</span></div>
           <div class="text-[11px] mono text-[var(--soft)] mt-1">Projects</div>
         </div>
         <div class="border border-dashed border-[var(--line)] rounded-md p-3">
-          <div class="font-serif text-2xl text-[var(--fg)]">90%</div>
+          <div class="font-serif text-2xl text-[var(--fg)]"><span class="counter" data-target="90" data-suffix="%">0</span></div>
           <div class="text-[11px] mono text-[var(--soft)] mt-1">Latency cut</div>
         </div>
         <div class="border border-dashed border-[var(--line)] rounded-md p-3">
-          <div class="font-serif text-2xl text-[var(--fg)]">14+</div>
+          <div class="font-serif text-2xl text-[var(--fg)]"><span class="counter" data-target="14" data-suffix="+">0</span></div>
           <div class="text-[11px] mono text-[var(--soft)] mt-1">Certs</div>
         </div>
       </div>
@@ -726,6 +760,13 @@
     <symbol id="icon-linkedin" viewBox="0 0 24 24"><path fill="#0077b5" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></symbol>
   </svg>
 
-  <script src="script.js?v=4" defer></script>
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+  <div id="cmdk-overlay" class="hidden fixed inset-0 z-[70] bg-black/50 backdrop-blur-sm flex items-start justify-center pt-[12vh]">
+    <div class="w-full max-w-md mx-4 bg-[var(--bg)] border border-dashed border-[var(--line)] rounded-lg overflow-hidden shadow-2xl">
+      <input id="cmdk-input" type="text" placeholder="Type a section or action… (Esc to close)" class="w-full px-4 py-3 bg-transparent text-[14px] text-[var(--fg)] placeholder:text-[var(--soft)] focus:outline-none border-b border-dashed border-[var(--line)]" />
+      <ul id="cmdk-list" class="max-h-72 overflow-y-auto py-1"></ul>
+    </div>
+  </div>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>
